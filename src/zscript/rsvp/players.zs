@@ -4,6 +4,21 @@
 
 class RSVP_PlayerVanilla : DoomPlayer
 {
+	Default
+	{
+		// RSVP_PlayerVanilla slots (owner 2026-12-17: every weapon of every set in RSQ Wheel). This set's Vanilla guns are
+		// Doom's classes' children, which DoomPlayer's slots do not list: neither RSQ Wheel nor the number keys found them.
+		// Doom's own Fist and Pistol stay beside them (the class starts with Doom's). Vanilla+ (RSVP_PlayerPlus) sets its own.
+		// Its name on New Game (it showed DoomPlayer's "Marine"; the README and the menu call it Vanilla).
+		Player.DisplayName "Vanilla";
+		Player.WeaponSlot 1, "RSVP_Fist", "Fist", "RSVP_Chainsaw", "Chainsaw";
+		Player.WeaponSlot 2, "RSVP_Pistol", "Pistol";
+		Player.WeaponSlot 3, "RSVP_Shotgun", "RSVP_SuperShotgun";
+		Player.WeaponSlot 4, "RSVP_Chaingun";
+		Player.WeaponSlot 5, "RSVP_RocketLauncher";
+		Player.WeaponSlot 6, "RSVP_PlasmaRifle";
+		Player.WeaponSlot 7, "RSVP_BFG9000";
+	}
 	int weaponSet;		// 0 Vanilla, 1 Vanilla+ (RSVP_PairPickup.SetOf)
 	property WeaponSet: weaponSet;
 	bool quickUp[2];	// each hand's trigger has been let go since its last pull (Unlock Fire Rates)

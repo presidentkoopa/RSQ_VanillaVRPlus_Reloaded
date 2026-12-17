@@ -25,6 +25,17 @@
   are rewritten. Settings with no row (about 60) are internal switches of the borrowed systems (BD22 VR's rsr_ / rsq_
   internals, the WoS grenade generator's rsvpb_gn_ extras): left without rows on purpose.
 
+## RSQ Wheel (owner 2026-12-17: every weapon of every set in the Wheel)
+- The Vanilla class kept DoomPlayer's slots, which list Doom's classes, not this set's children of them: neither RSQ Wheel
+  nor the number keys found any Vanilla gun but the start fist and pistol. RSVP_PlayerVanilla now lists them
+  (src/zscript/rsvp/players.zs, also patched into the pk3), with Doom's Fist and Pistol beside them. It also had no name
+  of its own (New Game showed DoomPlayer's "Marine"): Player.DisplayName "Vanilla".
+- Rig, RSQ_Wheel.pk3, Every Weapon Its Own Card (wr_ring_layout 0), wr_debug 1, wr_toggle_main: class Vanilla+ with its
+  18 guns given: 20 cards (18 + fist + the frag grenade); class Vanilla with its 8 guns given: 11 cards (8 + Doom's fist
+  and pistol it starts with + the grenade). Gun Look swaps models only, never icons or sprites, so the Wheel's cards are
+  the same in both looks. Logs /tmp/agB/runs/vp_wheel*.log.
+- Open: the Vanilla class starts with Doom's own Pistol, and a pistol pickup gives RSVP_Pistol too: two pistols in slot 2.
+
 ## Rig (2026-12-17, one batched launch, /tmp/agB/runs/vp_gunlook.log)
 - doom2.wad, class Vanilla+: loads with no script error; all 18 Plus guns given, drawn and fired in the cube look, each
   played its fire sounds; screenshots in both looks (M16, Shotgun) show the cube guns and the originals in place.

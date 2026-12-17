@@ -1,5 +1,12 @@
 # Vanilla+ (QZD): where it stands (2026-12-17)
 
+## UNDONE (next session, 2026-12-17 05:00; owner's order: GNRC, WoS, then the rest)
+- Bug: the Vanilla class starts with Doom's Pistol and a pistol pickup gives RSVP_Pistol too: two pistols in slot 2.
+- The set has no kick (+zoom does nothing); GrenadeLauncher/Casing (rsr_m203.zs) is defined nowhere.
+- 0.10 delivered (Lego Pistol, Shotgun, Super Shotgun, grenade animate); the owner's headset pass of Gun Look.
+- Engine launches need the owner's word each time (owner 2026-12-17: "code fixes only"; auto mode blocked a launch). Ask
+  for one batched load check, then build the pk3 and deliver to C:\Users\Command\Desktop\WEAPONTEST.
+
 ## 0.10 (2026-12-17): the Lego Pistol, Shotgun, Super Shotgun and grenade animate
 - Their models move by frames; tools/cubetwin.py now writes every frame for an animated model, each part following its
   own move from the frame where it is largest (an affine fit, since parts hide by shrinking to a point; misfit <= 0.16

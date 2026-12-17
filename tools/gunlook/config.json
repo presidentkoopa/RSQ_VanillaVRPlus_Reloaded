@@ -1,0 +1,49 @@
+{
+ "tree": "/tmp/agB/vp",
+ "models": "models/rsvp/",
+ "cube": "models/rsvp_cube/",
+ "twin": "RSVPC_",
+ "cvar": "rsvp_look",
+ "handler": "RSVPC_GunLook",
+ "zscript": "zscript/rsvpc/gunlook.zs",
+ "out_modeldef": "MODELDEF.rsvpcube",
+ "modeldefs": "MODELDEF.*",
+ "cube_mm": 2.0,
+ "clear_skins": [
+  "rsvp_clear.png"
+ ],
+ "palettes": {
+  "*": "PLAYPAL",
+  "rsvp/pistol": "IWAD:PISGA0",
+  "plus/pistolet": "IWAD:PISGA0",
+  "plus/pistoletblue": "IWAD:PISGA0",
+  "rsvp/shotgun": "IWAD:SHOTA0",
+  "plus/pumpdoom": "IWAD:SHOTA0",
+  "rsvp/supershotgun": "IWAD:SGN2A0",
+  "plus/ssg": "IWAD:SGN2A0",
+  "rsvp/chaingun": "IWAD:MGUNA0",
+  "plus/chaingun": "IWAD:MGUNA0",
+  "rsvp/rocketlauncher": "IWAD:LAUNA0",
+  "plus/rpg": "IWAD:LAUNA0",
+  "rsvp/plasmarifle": "IWAD:PLASA0",
+  "plus/plasmarifle": "IWAD:PLASA0",
+  "plus/plasmarifleblue": "IWAD:PLASA0",
+  "rsvp/bfg9000": "IWAD:BFUGA0",
+  "plus/bfgheavy": "IWAD:BFUGA0",
+  "plus/bfgrifle": "IWAD:BFUGA0",
+  "rsvp/chainsaw": "IWAD:CSAWA0",
+  "plus/longbarchainsaw": "IWAD:CSAWA0"
+ },
+ "cm_per_unit": {
+  "*": 1.0,
+  "plus/pumpdoom": 1.617,
+  "plus/ssg": 1.381,
+  "plus/pistolet": 0.898,
+  "plus/pistoletblue": 0.898,
+  "plus/chaingun": 0.964,
+  "plus/rpg": 0.792,
+  "plus/plasmarifle": 1.029,
+  "plus/plasmarifleblue": 1.029,
+  "plus/bfgheavy": 0.965
+ }
+}

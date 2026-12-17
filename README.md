@@ -1,4 +1,4 @@
-# Vanilla+ 0.8
+# Vanilla+ 0.9
 
 RS VR Weapons' Vanilla and Vanilla+ sets, rebuilt for **QuestZDoom 17.3**. Stock engine, no engine changes, no ACS.
 
@@ -6,7 +6,7 @@ RS VR Weapons' Vanilla and Vanilla+ sets, rebuilt for **QuestZDoom 17.3**. Stock
 mods are optional; the ones it knows find it by name.
 
 ```
-doom2.wad  ->  your maps and monster mods  ->  VanillaPlus_0.8.pk3  ->  HUDs, effects, RSQ series pk3s
+doom2.wad  ->  your maps and monster mods  ->  VanillaPlus_0.9.pk3  ->  HUDs, effects, RSQ series pk3s
 ```
 
 - **Load only one weapon mod.** Not with Brutal Doom, WoS Reloaded or GNRC Reloaded.
@@ -18,6 +18,21 @@ doom2.wad  ->  your maps and monster mods  ->  VanillaPlus_0.8.pk3  ->  HUDs, ef
     gun, every pull fires as fast as you pull.
 - **Doom's pickups hand out the set you play.** A shotgun on the floor is Doom's shotgun for Vanilla; for Vanilla+ it
   is the next gun on that pickup's list you do not have yet (the floor shows which).
+
+## Gun Look: cube guns (0.9)
+
+<p align="center"><img src="renders/gun_look_cube_guns.png" alt="Every Vanilla+ gun in the cube look, side and three-quarter" width="900"></p>
+
+**Gun Look**, at the top of Options > Vanilla+, switches every gun between cubes and its own model. **Cube is the default.**
+Each gun's own model is sampled into cubes of about 2 mm, every cube in the nearest of Doom's own colors for that gun (its
+Doom II sprite: pistol, shotgun, super shotgun, chaingun, rocket launcher, plasma rifle, BFG, chainsaw; Doom's palette
+for the rest). Every moving part stays its own part, and each part sits within one cube of where the model has it, so
+every reload, slide, pump and drum works the same in both looks. The gun in your hand, its off-hand copy, the parts
+in your off hand, dropped magazines and the 3D pickups all change together.
+
+- `tools/cubetwin.py` makes the cube twins and their model definitions from the pk3 (`tools/gunlook/config.json`; Doom's
+  art is read from your doom2.wad, never kept here); `tools/gunlook/patch_pk3.py` adds the option. 98 models, 2.1
+  million faces in all.
 
 ## The Vanilla+ guns
 
@@ -62,7 +77,7 @@ From RS VR Weapons (its Weapon Sheets, gun classes and Model Cards). "Reload by 
 
 ## Options
 
-Options > Vanilla+: VR Hands, Hand Skin Tone, HUD Ammo; Reload Gesture; True Bullets, Ballistics, VR Punching, Butt
+Options > Vanilla+: Gun Look, VR Hands, Hand Skin Tone, HUD Ammo; Reload Gesture; True Bullets, Ballistics, VR Punching, Butt
 Strike, Instant Switch, Rocket Lock-On; Two-Hand Shotguns, Two-Hand Grip; the grenade's rows; Casing Models; Dual
 Wield; Test and Debug. The layout is BD22 VR Reloaded's.
 
@@ -73,14 +88,14 @@ find it as they find BD22 VR. Known by name in: **Wheel** (magazine guns), **Sco
 **Visual Rewards** (hit colours), **Distance Grab** (Vanilla+'s weapon pickups pull as weapons), **Gun Cards** (the
 rifles' fire mode). Checked loaded with every series mod at once on the rig: no errors.
 
-## Not yet (see HANDOFF.md)
+## Progress
 
-- **Hands on the guns.** BD22 VR's hands are fitted to BD22's meshes; RS VR Weapons' meshes are not fitted to them
-  yet, so the gun hand is not drawn on Vanilla+'s guns (your free off hand is). VR Hands off changes nothing for them.
-- **The hand reload's look.** Where each magazine, shell and part sits in your off hand is computed from the meshes,
-  not yet seen in a headset: it may need moving. The railgun's scope picture may come out turned (its glass is mapped
-  here, not by BD22 VR's kit).
-- **Nothing here has been checked in a headset.** Everything is rig-only (QuestZDoom 17.3 on a desktop).
+- **0.9 (2026-12-17):** Gun Look, cube guns for every gun, Cube by default; every options row has its tooltip, none with
+  parentheses.
+- **0.8:** the series' Dual button; every options page with the tooltip panel.
+- **Next:** hands on the guns (BD22 VR's hands are fitted to BD22's meshes, not yet to these, so the gun hand is not
+  drawn on Vanilla+'s guns); where each magazine, shell and part sits in your off hand may need moving once seen in a
+  headset; the railgun's scope picture may come out turned.
 
 ## Credits
 

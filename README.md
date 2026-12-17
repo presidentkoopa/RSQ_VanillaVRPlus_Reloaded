@@ -1,4 +1,4 @@
-# Vanilla+ 0.9
+# Vanilla+ 0.11
 
 RS VR Weapons' Vanilla and Vanilla+ sets, rebuilt for **QuestZDoom 17.3**. Stock engine, no engine changes, no ACS.
 
@@ -6,7 +6,7 @@ RS VR Weapons' Vanilla and Vanilla+ sets, rebuilt for **QuestZDoom 17.3**. Stock
 mods are optional; the ones it knows find it by name.
 
 ```
-doom2.wad  ->  your maps and monster mods  ->  VanillaPlus_0.9.pk3  ->  HUDs, effects, RSQ series pk3s
+doom2.wad  ->  your maps and monster mods  ->  VanillaPlus_0.11.pk3  ->  HUDs, effects, RSQ series pk3s
 ```
 
 - **Load only one weapon mod.** Not with Brutal Doom, WoS Reloaded or GNRC Reloaded.
@@ -90,6 +90,12 @@ rifles' fire mode). Checked loaded with every series mod at once on the rig: no 
 
 ## Progress
 
+- **0.11 (2026-12-17):** Quick Kick for Vanilla+: the zoom button kicks any time, whatever your hands are doing (a
+  menu row turns it off; Vanilla stays Doom, with no kick). The Vanilla class starts with its own fist and pistol, so a
+  pistol pickup no longer gives a second pistol. Fixes from the 2026-12-12 code read now in the pk3: gun timers carried
+  from the map before, the off-hand reload taking the main gun's magazine, flames burning their shooter, the pickups'
+  per-tic lookups. The M203's spent case makes a sound when it lands.
+- **0.10 (2026-12-17):** the cube Pistol, Shotgun, Super Shotgun and grenade animate.
 - **0.9 (2026-12-17):** Gun Look, cube guns for every gun, Cube by default; every options row has its tooltip, none with
   parentheses.
 - **0.8:** the series' Dual button; every options page with the tooltip panel.

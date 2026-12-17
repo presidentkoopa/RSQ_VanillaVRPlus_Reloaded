@@ -11,8 +11,13 @@ class RSVP_PlayerVanilla : DoomPlayer
 		// Doom's own Fist and Pistol stay beside them (the class starts with Doom's). Vanilla+ (RSVP_PlayerPlus) sets its own.
 		// Its name on New Game (it showed DoomPlayer's "Marine"; the README and the menu call it Vanilla).
 		Player.DisplayName "Vanilla";
-		Player.WeaponSlot 1, "RSVP_Fist", "Fist", "RSVP_Chainsaw", "Chainsaw";
-		Player.WeaponSlot 2, "RSVP_Pistol", "Pistol";
+		// Doom's start, in this set's own classes (Doom's Fist and Pistol here and RSVP_Pistol from a pickup gave two
+		// pistols in slot 2). The first StartItem clears DoomPlayer's list.
+		Player.StartItem "RSVP_Pistol";
+		Player.StartItem "RSVP_Fist";
+		Player.StartItem "Clip", 50;
+		Player.WeaponSlot 1, "RSVP_Fist", "RSVP_Chainsaw";
+		Player.WeaponSlot 2, "RSVP_Pistol";
 		Player.WeaponSlot 3, "RSVP_Shotgun", "RSVP_SuperShotgun";
 		Player.WeaponSlot 4, "RSVP_Chaingun";
 		Player.WeaponSlot 5, "RSVP_RocketLauncher";
@@ -22,6 +27,9 @@ class RSVP_PlayerVanilla : DoomPlayer
 	int weaponSet;		// 0 Vanilla, 1 Vanilla+ (RSVP_PairPickup.SetOf)
 	property WeaponSet: weaponSet;
 	bool quickUp[2];	// each hand's trigger has been let go since its last pull (Unlock Fire Rates)
+	bool kickUp;		// the zoom button has been let go since the last kick (kick.zs)
+	int kickAt;			// tics until the kick's blow lands (0: none on the way)
+	int kickCool;		// tics until the next kick may start
 	int quickLast[2];	// the tic of each hand's last quick shot
 
 	// UNLOCK FIRE RATES (rsvp_vanilla_unlock): Vanilla's guns fire on every new pull, as fast as a hand can pull
@@ -31,7 +39,43 @@ class RSVP_PlayerVanilla : DoomPlayer
 	{
 		QuickPull(0);
 		QuickPull(1);
+		QuickKick();
 		Super.PlayerThink();
+	}
+
+	// THE QUICK KICK (kick.zs): Vanilla+ only, the zoom button, any time
+	void QuickKick()
+	{
+		if (!player || player.mo != self || health <= 0)
+			return;
+		if (kickCool > 0) kickCool--;
+		if (kickAt > 0 && --kickAt == 0)
+		{
+			bool air = !player.onground && vel.z != 0;
+			class<Actor> blow = 'RSVP_KickBlow';
+			if (FindInventory('PowerStrength', true)) blow = 'RSVP_KickBlowBerserk';
+			let a = Spawn(blow, (pos.xy, pos.z + height * 0.4), ALLOW_REPLACE);
+			if (a)
+			{
+				a.target = self;
+				a.angle = angle;
+				a.pitch = 0;
+				a.vel = (AngleToVector(angle, (air ? 112 : 96) / double(RSVP_KickBlow.LIFE)), 0);
+				a.CheckMissileSpawn(0);
+			}
+			A_RadiusThrust(5000, 64, RTF_NOIMPACTDAMAGE | RTF_NOTMISSILE);
+		}
+		bool down = (player.cmd.buttons & BT_ZOOM) != 0;
+		if (!down) { kickUp = true; return; }
+		if (!kickUp || weaponSet != 1 || kickCool > 0 || kickAt > 0)
+			return;
+		let cv = CVar.GetCVar('rsvp_kick', player);
+		if (cv && !cv.GetBool())
+			return;
+		kickUp = false;
+		kickAt = RSVP_KickState.WIND;
+		kickCool = RSVP_KickState.COOL;
+		A_StartSound("rsvp/kickswing", CHAN_AUTO);
 	}
 
 	static int QuickGap(Weapon w)

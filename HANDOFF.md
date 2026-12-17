@@ -1,9 +1,11 @@
 # Vanilla+ (QZD): where it stands (2026-12-17)
 
 ## UNDONE (next session, 2026-12-17 05:00; owner's order: GNRC, WoS, then the rest)
-- Bug: the Vanilla class starts with Doom's Pistol and a pistol pickup gives RSVP_Pistol too: two pistols in slot 2.
-- The set has no kick (+zoom does nothing); GrenadeLauncher/Casing (rsr_m203.zs) is defined nowhere.
-- 0.10 delivered (Lego Pistol, Shotgun, Super Shotgun, grenade animate); the owner's headset pass of Gun Look.
+- 0.11 delivered, not loaded in the engine (the owner loads it): tools/patch_0_11.py on the 0.10 tree (/tmp/agB/vp):
+  src/zscript/rsvp into the pk3 (the 2026-12-12 code-read fixes had never reached it), the Vanilla class starts with
+  RSVP_Fist / RSVP_Pistol (no second pistol), Quick Kick (kick.zs, Vanilla+ only, the zoom button, rsvp_kick with a menu
+  row), the M203 case's bounce sound. Packed with models LZMA (62 MB; 0.10 was 93 plain zip).
+- Open: the owner's headset pass (Gun Look, the kick); hands on the guns; credits before release.
 - Engine launches need the owner's word each time (owner 2026-12-17: "code fixes only"; auto mode blocked a launch). Ask
   for one batched load check, then build the pk3 and deliver to C:\Users\Command\Desktop\WEAPONTEST.
 

@@ -1,5 +1,12 @@
 # Vanilla+ (QZD): where it stands (2026-12-17)
 
+## 0.10 (2026-12-17): the Lego Pistol, Shotgun, Super Shotgun and grenade animate
+- Their models move by frames; tools/cubetwin.py now writes every frame for an animated model, each part following its
+  own move from the frame where it is largest (an affine fit, since parts hide by shrinking to a point; misfit <= 0.16
+  units; every part's box within 1.5 cubes in every frame). Animated twins capped at 1,500,000 vertex records (the
+  grenade went to 2.5 mm cubes). All twins greedy-meshed (saved 1%: the size is the 2 mm detail). pk3 93 MB (0.9: 81).
+- Rig: one load, reached MAP01, no script error (/tmp/vp010_load.log). Rebuild: tree /tmp/agB/vp, cubetwin.py, zip -r -X.
+
 ## 0.9: Gun Look (owner 2026-12-16/17: the cube look as a menu option in every set, Cube by default, maximum detail)
 - pk3/VanillaPlus_0.9.pk3 = 0.8 patched in place (the full build needs the RS VR Weapons checkout, which is gone: the
   owner deleted that repo as bad, so its cards are not to be trusted; nothing new here reads them).
